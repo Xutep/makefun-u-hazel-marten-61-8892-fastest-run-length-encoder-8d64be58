@@ -68,10 +68,12 @@ def encode(data):
 
 
 def main():
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as f:
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(in_dir)[0]
+    with open(in_dir + "/" + name, "rb") as f:
         data = f.read().rstrip(b"\r\n")
-    with open("/output/" + name[:-2] + "out", "wb") as f:
+    with open(out_dir + "/" + name[:-2] + "out", "wb") as f:
         f.write(encode(data))
 
 
